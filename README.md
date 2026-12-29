@@ -29,4 +29,12 @@ Usamos los datos del formulario solo para evaluar la postulación y coordinar el
 - `index.html`: landing de validación.
 - `README.md`: este archivo.
 - `.nojekyll`: evita el procesamiento de Jekyll en GitHub Pages.
-- `og-preview.png`: imagen de vista previa para WhatsApp.
+- `og-preview-square.png`: imagen 1080×1080 para la vista previa del link (WhatsApp, Facebook, LinkedIn e Instagram Stories).
+- `og-story.png`: imagen 1080×1920 para Estados de WhatsApp e Historias de Instagram.
+
+## Recursos
+
+- Vista previa del link (cuadrada): https://paulcordova.github.io/whatsapp-pymes/og-preview-square.png
+- Imagen vertical para Estados/Stories: https://paulcordova.github.io/whatsapp-pymes/og-story.png
+
+La imagen cuadrada es la que prioriza la vista en teléfono; la vertical se usa al publicar directamente en Estados o Historias.
