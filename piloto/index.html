@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piloto Pyme Chile · Ordena tu WhatsApp sin cambiar tu forma de trabajar</title>
+  <meta name="description" content="Ayúdanos a elegir qué dolor resolver primero en tu pyme (1 dueño + 2 a 5 colaboradores): cotizaciones que se pierden en chats o tareas internas que se olvidan en audios." />
+  <link rel="canonical" href="https://paulcordova.github.io/whatsapp-pymes/piloto/" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23047857'/%3E%3Cpath%20d='M16%2018h32v22H30l-8%208v-8h-6z'%20fill='white'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Vista previa para WhatsApp, Facebook y LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="Piloto WhatsApp Pymes Chile" />
+  <meta property="og:title" content="¿Qué te duele más hoy en el WhatsApp de tu pyme?" />
+  <meta property="og:description" content="Elige qué ordenamos primero: cotizaciones o tareas internas en tu WhatsApp. Piloto gratuito para pymes chilenas." />
+  <meta property="og:url" content="https://paulcordova.github.io/whatsapp-pymes/piloto/" />
+  <meta property="og:image" content="https://paulcordova.github.io/whatsapp-pymes/og-preview-square.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:alt" content="Piloto WhatsApp para pymes: elige cotizaciones o tareas internas. Piloto gratuito en Chile." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="¿Qué te duele más hoy en el WhatsApp de tu pyme?" />
+  <meta name="twitter:description" content="Elige qué ordenamos primero: cotizaciones o tareas internas en tu WhatsApp. Piloto gratuito para pymes chilenas." />
+  <meta name="twitter:image" content="https://paulcordova.github.io/whatsapp-pymes/og-preview-square.png" />
+  <meta name="twitter:image:alt" content="Piloto WhatsApp para pymes: elige cotizaciones o tareas internas." />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --slate: #475569;
+      --border: #e2e8f0;
+      --emerald: #10b981;        /* acentos y bordes */
+      --emerald-strong: #047857; /* texto y botones con contraste AA */
+      --emerald-dark: #065f46;   /* hover */
+      --emerald-soft: #ecfdf5;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber-soft: #fffbeb;
+      --amber-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--slate);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--emerald-strong);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 6px 16px -4px rgba(4, 120, 87, 0.45);
+    }
+
+    .btn:hover {
+      background: var(--emerald-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Secciones */
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .slide-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-strong);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      font-weight: 750;
+    }
+
+    p {
+      color: var(--slate);
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Comparativa de los 2 dolores */
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .option-card {
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .option-card.opt-a {
+      border-top: 4px solid var(--blue);
+    }
+
+    .option-card.opt-b {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .opt-a .tag-pill {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .opt-b .tag-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald-strong);
+    }
+
+    .option-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .pain-quote {
+      font-style: italic;
+      color: var(--navy);
+      background: #ffffff;
+      border-left: 3px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.94rem;
+      margin: 12px 0;
+    }
+
+    .opt-a .pain-quote {
+      border-left-color: var(--blue);
+    }
+
+    .opt-b .pain-quote {
+      border-left-color: var(--emerald);
+    }
+
+    .pain-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .pain-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      color: var(--slate);
+      font-size: 0.93rem;
+    }
+
+    .pain-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    /* Enfoque IA invisible */
+    .promise-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .promise-box .slide-label {
+      color: #34d399;
+    }
+
+    .promise-box h2 {
+      color: #ffffff;
+    }
+
+    .promise-box p {
+      color: #cbd5e1;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      color: #ffffff;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .pillar span {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    /* Callout fechas */
+    .callout {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      color: var(--amber-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      margin-top: 18px;
+    }
+
+    /* Sección CTA */
+    .cta-section {
+      text-align: center;
+      border: 2px solid var(--emerald);
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+    }
+
+    .form-note {
+      font-size: 0.88rem;
+      color: var(--slate);
+      margin-top: 14px;
+    }
+
+    .form-note a,
+    footer a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .form-note a:hover,
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .trust-note {
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 88px;
+      font-size: 0.88rem;
+      color: var(--slate);
+    }
+
+    .sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 32px 0 24px;
+      }
+
+      .slide-card,
+      .promise-box {
+        padding: 22px 18px;
+      }
+
+      .sticky-cta {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border);
+        padding: 12px 16px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 100;
+      }
+
+      .sticky-cta .btn {
+        width: 100%;
+        padding: 13px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .btn {
+        transition: none;
+      }
+
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Hero -->
+    <header>
+      <span class="badge">Piloto gratuito en Chile · 3 a 10 pymes</span>
+      <h1>El día a día de tu pyme ocurre en WhatsApp.<br />El desorden, también.</h1>
+      <p class="subtitle">
+        Estamos buscando <strong>3 a 10 pymes chilenas (2 a 5 colaboradores + dueño)</strong> para probar un asistente en piloto gratuito para WhatsApp. Antes de partir, queremos saber cuál de estos dos dolores te urge resolver primero.
+      </p>
+      <div class="cta-row">
+        <a href="https://forms.gle/LnSZtGvsESRmUyWN8" target="_blank" rel="noopener noreferrer" class="btn">Elegir y postular al piloto</a>
+        <a href="#dolores" class="btn btn-secondary">Ver los 2 problemas</a>
+      </div>
+      <p class="form-note">Postulaciones hasta el jueves 7 de enero de 2027 · Cupos limitados.</p>
+    </header>
+
+    <!-- Los 2 dolores: A (Cotizaciones) y B (Tareas) -->
+    <section id="dolores" class="slide-card">
+      <div class="slide-label">Primero las ventas, luego la operación</div>
+      <h2>¿Cuál de estos dos te pasa más seguido?</h2>
+      <p>
+        En una pyme chica, casi todo se pierde entre mensajes nuevos, audios apurados y urgencias del momento. Lee ambos escenarios y dime con cuál partirías tú.
+      </p>
+
+      <div class="duo-grid">
+        <!-- Opción A: Cotizaciones -->
+        <article class="option-card opt-a">
+          <div>
+            <span class="tag-pill">Opción A · Ventas y caja</span>
+            <h3>Cotizaciones que se enfrían y desaparecen en el chat</h3>
+            <div class="pain-quote">
+              “Mandé el precio el martes y con tanto chat nuevo recién me acordé la semana siguiente… ya le compraron a otro.”
+            </div>
+            <ul class="pain-list">
+              <li>No tienes una vista clara de cuánta plata tienes “en la calle” esperando respuesta.</li>
+              <li>Las cotizaciones se pierden en el celular del dueño o repartidas en los teléfonos del equipo.</li>
+              <li>Se van ventas simplemente por no alcanzar a hacer seguimiento a tiempo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Opción B: Tareas -->
+        <article class="option-card opt-b">
+          <div>
+            <span class="tag-pill">Opción B · Operación interna</span>
+            <h3>Tareas internas que se olvidan entre audios y urgencias</h3>
+            <div class="pain-quote">
+              “Le mandé un audio en la mañana para que lo dejara listo hoy, y a las 6 de la tarde sigo preguntando cómo va.”
+            </div>
+            <ul class="pain-list">
+              <li>El dueño termina haciendo de policía todo el día para confirmar si algo se hizo.</li>
+              <li>El equipo no olvida por mala intención: las urgencias tapan los audios antiguos.</li>
+              <li>Se acumulan pendientes y reprocesos sin una foto clara al final de la jornada.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Promesa de solución: IA invisible sin mostrar el "cómo" -->
+    <section class="promise-box">
+      <div class="slide-label">Nuestra apuesta</div>
+      <h2>Solo WhatsApp, con IA invisible por detrás</h2>
+      <p>
+        No queremos venderte un CRM complejo ni obligar a tu equipo a llenar planillas. La idea es que <strong>tú y tu gente sigan usando el mismo WhatsApp de siempre</strong>, mientras una IA invisible ordena la información por detrás y te avisa justo cuando importa.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <strong>Cero apps nuevas</strong>
+          <span>Sin capacitaciones largas ni pantallas llenas de botones que nadie abre.</span>
+        </div>
+        <div class="pillar">
+          <strong>Pensado para 2 a 5 personas</strong>
+          <span>Hecho para la realidad de una pyme chilena, no para corporativos.</span>
+        </div>
+        <div class="pillar">
+          <strong>Elegimos contigo</strong>
+          <span>La Etapa 1 resolverá el dolor más votado (A o B); la Etapa 2 sumará el otro.</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Postulaciones hasta el jueves 7 de enero de 2027.</strong> El piloto (Etapa 1) inicia a más tardar el jueves 4 de febrero de 2027. Cupos limitados para acompañar de cerca a cada pyme.
+      </div>
+    </section>
+
+    <!-- CTA / Registro -->
+    <section id="registro" class="slide-card cta-section">
+      <div class="slide-label">Participa en 2 minutos</div>
+      <h2>¿Partimos por Opción A (Cotizaciones) o Opción B (Tareas)?</h2>
+      <p>
+        Cuéntanos brevemente cómo funciona tu WhatsApp hoy y vota cuál de los dos problemas necesitas sacarte de encima primero.
+      </p>
+
+      <div style="margin-top: 24px;">
+        <a href="https://forms.gle/LnSZtGvsESRmUyWN8" target="_blank" rel="noopener noreferrer" class="btn">
+          Responder encuesta y postular
+        </a>
+      </div>
+
+      <p class="form-note">
+        Postulaciones hasta el jueves 7 de enero de 2027 · Sin costo durante el piloto · Solo para dueños de pymes en Chile con 2 a 5 colaboradores.
+      </p>
+
+      <div class="trust-note">
+        <strong>Sin acceso a tu WhatsApp.</strong> No te pedimos contraseña ni acceso a tu cuenta. Usamos tus datos solo para evaluar tu postulación y coordinar el piloto.
+      </div>
+
+      <p class="form-note">
+        ¿Dudas antes de postular? Escríbenos a <a href="mailto:paul.cordova@netstep.cl?subject=Consulta%20piloto%20WhatsApp%20pymes">paul.cordova@netstep.cl</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Iniciativa piloto independiente · Viña del Mar, Chile · 2027</p>
+      <p>¿Dudas? <a href="mailto:paul.cordova@netstep.cl?subject=Consulta%20piloto%20WhatsApp%20pymes">paul.cordova@netstep.cl</a></p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta">
+    <a href="https://forms.gle/LnSZtGvsESRmUyWN8" target="_blank" rel="noopener noreferrer" class="btn">Elegir y postular al piloto</a>
+  </div>
+
+</body>
+</html>

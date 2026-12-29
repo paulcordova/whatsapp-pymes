@@ -7,8 +7,10 @@ Landing de validación para captar **3 a 10 pymes chilenas** (1 dueño + 2 a 5 c
 
 **Postulaciones:** [Completar el formulario](https://forms.gle/LnSZtGvsESRmUyWN8) hasta el **jueves 7 de enero de 2027**.
 **Inicio de la Etapa 1:** a más tardar el **jueves 4 de febrero de 2027**.
-**Landing:** https://paulcordova.github.io/whatsapp-pymes/
+**Landing:** https://paulcordova.github.io/whatsapp-pymes/piloto/
 **Contacto:** paul.cordova@netstep.cl
+
+> Para compartir usa la URL `/piloto/`: es la misma landing con URL canónica propia y sin la caché vieja de WhatsApp. La URL raíz sigue funcionando.
 
 ## Cómo funciona
 
@@ -27,6 +29,7 @@ Usamos los datos del formulario solo para evaluar la postulación y coordinar el
 ## Estructura
 
 - `index.html`: landing de validación.
+- `piloto/index.html`: copia de la landing con `og:url` propio; es la URL recomendada para compartir.
 - `README.md`: este archivo.
 - `.nojekyll`: evita el procesamiento de Jekyll en GitHub Pages.
 - `og-preview-square.png`: imagen 1080×1080 para la vista previa del link (WhatsApp, Facebook, LinkedIn e Instagram Stories).
