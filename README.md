@@ -30,6 +30,7 @@ Usamos los datos del formulario solo para evaluar la postulación y coordinar el
 - `README.md`: este archivo.
 - `.nojekyll`: evita el procesamiento de Jekyll en GitHub Pages.
 - `og-preview-square.png`: imagen 1080×1080 para la vista previa del link (WhatsApp, Facebook, LinkedIn e Instagram Stories).
+- `og-preview.png`: alias de compatibilidad con la vista previa anterior; contiene la misma imagen cuadrada.
 - `og-story.png`: imagen 1080×1920 para Estados de WhatsApp e Historias de Instagram.
 
 ## Recursos
